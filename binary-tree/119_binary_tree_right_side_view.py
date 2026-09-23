@@ -25,11 +25,27 @@ class Solution:
                 queue.append((node.right, line))
         return list(dict(sorted(result.items(), key=lambda res: res[0])).values())
 
+    def rightSideViewDFS(self, root: TreeNode | None) -> list[int]:
+        def solve(root: TreeNode, num: str, result: list):
+            if root is None:
+                return
+            if len(result) == num:
+                result.append(root.val)
+            if root.right is not None:
+                solve(root.right, num + 1, result)
+            if root.left is not None:
+                solve(root.left, num + 1, result)
+            return result
+
+        result = []
+        return solve(root, 0, result)
+
 
 node = TreeNode(
-    1,
-    left=TreeNode(2, left=TreeNode(4, left=TreeNode(5))),
-    right=TreeNode(3),
+    3,
+    left=TreeNode(2, left=TreeNode(4, right=TreeNode(1)), right=TreeNode(6)),
+    right=TreeNode(9, left=TreeNode(8), right=TreeNode(5)),
 )
 s = Solution()
-print(s.rightSideView(node))
+print(s.rightSideViewBFS(node))
+print(s.rightSideViewDFS(node))
