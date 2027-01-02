@@ -6,28 +6,25 @@ class Solution:
     def ladderLength(self, beginWord: str, endWord: str, wordList: list[str]) -> int:
         if endWord not in wordList:
             return 0
-        visited = [0] * len(wordList)
         alphabet = string.ascii_lowercase
+        wordSet = set(wordList)
         queue = deque()
         queue.append((beginWord, 1))
-        if beginWord in wordList:
-            visited[wordList.index(beginWord)] = 1
+        if beginWord in wordSet:
+            wordSet.remove(beginWord)
         while len(queue) != 0:
-            word, number = queue.popleft()
-            if word == endWord:
-                return number
-            new_word_list = list(word)
-            for i in range(len(word)):
-                letter = new_word_list[i]
-                for j in alphabet:
-                    new_word_list[i] = j
-                    if "".join(new_word_list) not in wordList:
+            curr_word, level = queue.popleft()
+            if curr_word == endWord:
+                return level
+            for i in range(len(curr_word)):
+                for ch in alphabet:
+                    if ch == curr_word[i]:
                         continue
-                    if visited[wordList.index("".join(new_word_list))] == 1:
+                    new_word = curr_word[:i] + ch + curr_word[i + 1 :]
+                    if new_word not in wordSet:
                         continue
-                    queue.append(("".join(new_word_list), number + 1))
-                    visited[wordList.index("".join(new_word_list))] = 1
-                new_word_list[i] = letter
+                    queue.append((new_word, level + 1))
+                    wordSet.remove(new_word)
         return 0
 
 
